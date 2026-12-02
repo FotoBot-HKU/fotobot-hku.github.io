@@ -8,7 +8,7 @@ Could SI make creative expression more accessible by enabling robots to become *
 
 Since launching the project in 2024, we have explored several aspects of robotic photography and videography. Our work draws on advanced SI techniques and has spanned three areas. These include an LLM-integrated system prototype ([FotoBot](#fotobot)), autonomous portrait photography algorithms and urban service workflows ([LEAP](#leap)), and camera following and motion control for [vlog recording](#vlog). Our approach combines aesthetic judgement with safe, adaptive operation in dynamic public spaces. For user interaction, we provide a comprehensive, privacy-preserving service workflow that makes image capture and storage transparent to users. The workflow also uses a GPT model to parse user prompts and interpret their intent. Extensive deployment experiments have demonstrated the feasibility of operating these systems in real urban environments.
 
-In parallel, we are exploring three directions for future work:
+In parallel, we are exploring three **ongoing directions**:
 
 - An agent-harnessed photography system that adapts to free-form user instructions across diverse scenarios.
 - Recursive self-improvement (RSI) methods for automatic improvement and adaptation to individual preferences.
@@ -39,10 +39,17 @@ Developed by [Dawei Wang]().
 </video>
 
 
-### LEAP: learning embodied aesthetics for photography <a id="leap"></a>
-Paper: [(*Nature Cities under review*) Autonomous robotic photography as a creative urban service](https://www.researchsquare.com/article/rs-11118236/v1)
+### (*Nature Cities under review*) LEAP: learning embodied aesthetics for photography <a id="leap"></a>
+Paper: [Autonomous robotic photography as a creative urban service](https://www.researchsquare.com/article/rs-11118236/v1)
 
 Developed by [Chang Chen](https://scholar.google.com/citations?user=1jx4TqkAAAAJ&hl=en).
+
+**Contributions:**
+- Propose a participant-facing urban service workflow that covers consent acquisition and session initiation, viewpoint selection and image capture, on-site printing, as well as delivery and data management.
+- Develop a generative imitation learning-based photography algorithm that adaptively responds to human pose changes, integrated with a safe low-level navigation planner for collision avoidance.
+- Conduct real-world deployment experiments at three venues: Shenzhen Talent Park, a senior-centre event, and a campus orientation day.
+
+**Demos:**
 
 1) Pipeline and results summary.
   

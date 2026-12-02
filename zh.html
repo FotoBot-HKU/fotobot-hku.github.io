@@ -53,7 +53,7 @@
 <p>大语言模型（LLM）的进展，为机器人在开放的真实环境中工作带来了新的可能。随着这些能力向超级智能（SI）发展，机器人有望自主承担更多日常任务，让人们有更多时间旅行、创作和分享生活。然而，如果缺乏相应技能，<strong>将个人创意转化为绘画、照片和视频博客（vlog）等文化作品</strong>并不容易。拍出一张出色的照片，或制作一段精良的 vlog，往往需要专业知识，甚至需要整个制作团队的支持。</p>
 <p>超级智能能否让机器人成为人们的<em>创作伙伴</em>，让更多人轻松表达创意？传统机器人主要面向目标明确的实用任务，而创意性人机协作还要求机器人理解个人意图、审美偏好和主观判断。这一愿景推动了 <em>FotoBot</em> 系列研究，探索机器人如何成为创作过程中的交互式伙伴。我们的使命是：<strong>让每个人都能将创意变为现实，无需具备专业技能。</strong></p>
 <p>自 2024 年启动项目以来，我们围绕机器人摄影与视频拍摄开展了多方面探索。研究借助先进的超级智能技术，涵盖三个方向：集成大语言模型的系统原型（<a href="#fotobot">FotoBot</a>）、自主肖像摄影算法与城市服务流程（<a href="#leap">LEAP</a>），以及面向 <a href="#vlog">vlog 拍摄</a>的相机跟随与运动控制。我们的方法将审美判断与安全、自适应的机器人运行相结合，以适应动态公共空间。在人机交互方面，我们提供了完整且注重隐私保护的服务流程，让用户清楚了解图像的拍摄与存储方式。该流程还使用 GPT 模型解析用户指令、理解用户意图。大量实地部署实验验证了这些系统在真实城市环境中运行的可行性。</p>
-<p>与此同时，我们正在探索以下三个未来研究方向：</p>
+<p>与此同时，我们正在推进以下三个<strong>研究方向</strong>：</p>
 <ul>
 <li>基于智能体运行框架的摄影系统，能够在多种场景中响应用户以自然语言自由表达的指令。</li>
 <li>递归自我改进（RSI）方法，实现系统自动改进并适应个人偏好。</li>
@@ -68,9 +68,16 @@
 <video src="demos/preview/%E5%A4%A7%E7%BB%B4%E7%89%88demo.webm" controls preload="metadata" playsinline poster="static/images/fotobot.jpg" aria-label="FotoBot 摄影机器人原型">
   <a href="demos/preview/%E5%A4%A7%E7%BB%B4%E7%89%88demo.webm">FotoBot：集成大语言模型的摄影机器人原型</a>
 </video>
-<h3>LEAP：面向摄影的具身审美学习 <a id="leap"></a></h3>
-<p>论文：<a href="https://www.researchsquare.com/article/rs-11118236/v1">（<em>Nature Cities 审稿中</em>）作为创意城市服务的自主机器人摄影</a></p>
+<h3>（<em>Nature Cities 审稿中</em>）LEAP：面向摄影的具身审美学习 <a id="leap"></a></h3>
+<p>论文：<a href="https://www.researchsquare.com/article/rs-11118236/v1">作为创意城市服务的自主机器人摄影</a></p>
 <p>开发者：<a href="https://scholar.google.com/citations?user=1jx4TqkAAAAJ&amp;hl=en">Chang Chen</a>。</p>
+<p><strong>主要贡献：</strong></p>
+<ul>
+<li>提出面向参与者的城市摄影服务流程，涵盖征得同意、启动拍摄、选择拍摄视角、采集图像、现场打印、交付照片和管理数据。</li>
+<li>开发基于生成式模仿学习的摄影算法，使机器人能够根据人物姿态变化自适应拍摄，并集成底层安全导航规划器以实现避障。</li>
+<li>在深圳人才公园、长者中心活动和校园迎新活动三个场景中开展实地部署实验。</li>
+</ul>
+<p><strong>视频演示：</strong></p>
 <ol>
 <li>系统流程与成果概览。</li>
 </ol>
