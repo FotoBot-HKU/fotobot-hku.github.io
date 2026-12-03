@@ -41,6 +41,7 @@ PAGE_TEXT = {
         "eyebrow": "Robotic photography & videography",
         "subtitle": "Robots as creative partners",
         "explore_label": "Explore our work",
+        "project_website_label": "Project website",
         "contact_button_label": "Get in touch",
         "team_label": "Team",
         "institutions_label": "Institutions",
@@ -66,6 +67,7 @@ PAGE_TEXT = {
         "eyebrow": "机器人摄影与视频拍摄",
         "subtitle": "让机器人成为创作伙伴",
         "explore_label": "探索研究成果",
+        "project_website_label": "项目网站",
         "contact_button_label": "联系我们",
         "team_label": "团队",
         "institutions_label": "机构",
@@ -235,7 +237,7 @@ def render_page(source: Path, language: str) -> str:
         if email else ""
     )
     contact_button = (
-        f'<a class="button contact-button" href="mailto:{escape(email, quote=True)}">'
+        f'<a class="button secondary-button" href="mailto:{escape(email, quote=True)}">'
         f'{text["contact_button_label"]}</a>' if email else ""
     )
     footer_credit = (

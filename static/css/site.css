@@ -35,8 +35,8 @@ a:focus-visible { outline: 3px solid #80afd6; outline-offset: 5px; }
 .work-button { background: var(--accent); border-color: var(--accent); color: #fff; }
 .work-button:hover { color: #fff; background: #15334f; border-color: #15334f; text-decoration: none; }
 .work-button span { margin-left: 18px; }
-.contact-button { background: transparent; border-color: #b8c8d4; color: var(--accent); }
-.contact-button:hover { text-decoration: none; }
+.secondary-button { background: transparent; border-color: #b8c8d4; color: var(--accent); }
+.secondary-button:hover { text-decoration: none; }
 .project-details { border-top: 1px solid #d5dfe7; padding-top: 22px; display: grid; gap: 13px; font-size: 17px; line-height: 1.8; }
 .project-details > div { display: grid; grid-template-columns: 95px 1fr; gap: 20px; }
 .project-details dt { color: var(--muted); }
