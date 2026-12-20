@@ -107,7 +107,7 @@ python -m http.server 8000
 
 中英文正文的 `<!-- videography-reel -->` 标记由 `scripts/build.py` 替换为六段预览。片名、顺序和双语简述见 `FILMS`，播放控件见 `templates/reel.html`。完整影片和视角切换保留在[独立项目网站](https://mingyuli.com/robotic-videography/)。
 
-`demos/videography/` 中的每个 WebM 都把对应的 `*-outside.mp4` 和 `*-camera.mp4` 上下同步排列，并把完整过程加速到 4 秒。文件采用 VP9、640 × 546、24 fps、无音轨，同名 WebP 为封面。构建和发布不依赖相邻仓库或 FFmpeg。
+`demos/videography/` 中的每个 WebM 都把对应的 `*-outside.mp4` 和 `*-camera.mp4` 上下同步排列，保留原始的 30 fps 和完整时长（10 至 21 秒）。每组预览全部播完后再切换。文件采用 VP9、640 × 546、无音轨，同名 WebP 为封面。构建和发布不依赖相邻仓库或 FFmpeg。
 
 进入预览区域后，宽屏每组播放三段，平板每组两段，手机每组一段。可暂停、滑动或用方向键切换。开启减少动态效果时需要手动开始播放。禁用 JavaScript 时仍可使用视频原生控件。
 

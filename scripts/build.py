@@ -53,7 +53,7 @@ PAGE_TEXT = {
         "explore_label": "Explore our work",
         "film_label": "Videography",
         "play_label": "Play",
-        "reel_label": "6 previews · 4s each",
+        "reel_label": "6 previews · 1× speed",
         "views_label": "Observer above, onboard below",
         "previous_label": "Previous previews",
         "next_label": "Next previews",
@@ -86,7 +86,7 @@ PAGE_TEXT = {
         "explore_label": "探索研究成果",
         "film_label": "机器人运镜",
         "play_label": "播放",
-        "reel_label": "6 段预览 · 每段 4 秒",
+        "reel_label": "6 段预览 · 原速播放",
         "views_label": "上方为旁观视角，下方为机载视角",
         "previous_label": "上一组预览",
         "next_label": "下一组预览",
@@ -211,7 +211,7 @@ def render_reel(language: str) -> str:
         films.append(
             f'<figure>\n'
             f'  <video controls muted playsinline preload="none" width="640" height="546" '
-            f'poster="{path}.webp" src="{path}.webm" aria-labelledby="shot-{name}"></video>\n'
+            f'poster="{path}.webp" src="{path}.webm?v=2" aria-labelledby="shot-{name}"></video>\n'
             f'  <figcaption id="shot-{name}"><strong lang="en"><span>{number:02}</span> '
             f'{escape(title)}</strong>{escape(caption)}</figcaption>\n'
             f'</figure>'
