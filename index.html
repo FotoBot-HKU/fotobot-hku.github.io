@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#214e79">
-  <meta name="description" content="The FotoBot series explores robots as creative partners through autonomous photography, videography, and personalised creative assistance.">
+  <meta name="theme-color" content="#fcfbf7">
+  <meta name="description" content="FotoBot is a research project at the University of Hong Kong (HKU) exploring autonomous robotic photography, videography, embodied aesthetics, and human-robot creative collaboration.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="FotoBot-HKU | Robots as creative partners">
   <meta property="og:description" content="Robotic photography and videography guided by personal intentions and aesthetic preferences.">
@@ -18,58 +18,83 @@
   <link rel="icon" href="fotobot_logo.png" type="image/png">
   <link rel="stylesheet" href="static/css/bulma.min.css">
   <link rel="stylesheet" href="static/css/site.css">
+  <script src="static/js/site.js" defer></script>
   <title>FotoBot-HKU | Robots as creative partners</title>
 </head>
-<body>
+<body id="top">
   <a class="skip-link" href="#main-content">Skip to content</a>
+  <svg class="symbols" aria-hidden="true">
+    <symbol id="people" viewBox="0 0 24 24">
+      <circle cx="9" cy="7" r="3.5"/><path d="M2 20v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2m0-16a3.5 3.5 0 0 1 0 6.5m2 3a5 5 0 0 1 4 5V20"/>
+    </symbol>
+    <symbol id="university" viewBox="0 0 24 24">
+      <path d="m2 8 10-5 10 5v1H2zm3 4v6m5-6v6m4-6v6m5-6v6M2 21h20"/>
+    </symbol>
+  </svg>
   <header class="site-header">
-    <nav class="site-nav container" aria-label="Main navigation">
-      <a class="brand" href="#top"><img class="brand-logo" src="fotobot_logo.png" alt="" width="44" height="44">FotoBot-HKU</a>
+    <nav class="site-nav wrap" aria-label="Main navigation">
+      <a class="brand" href="#top"><span class="logo"><img src="fotobot_logo.png" alt="" width="70" height="70"></span>FotoBot-HKU</a>
       <div class="nav-links">
         <a href="#what-is-fotobot">About</a>
         <a href="#our-work">Our work</a>
+        <a href="#videography">Videography</a>
         <a href="mailto:changchen@connect.hku.hk">Contact</a>
-        <a class="language-toggle" href="zh.html" lang="zh-CN" hreflang="zh-CN" aria-label="Switch to Chinese / 切换到中文">中文</a>
       </div>
+      <a class="language-toggle" href="zh.html" lang="zh-CN" hreflang="zh-CN" aria-label="Switch to Chinese / 切换到中文">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+        中文
+      </a>
     </nav>
   </header>
-  <section class="hero project-hero" id="top" aria-labelledby="page-title">
-    <div class="hero-body container">
-      <p class="eyebrow">Robotic photography &amp; videography</p>
-      <h1 class="title" id="page-title">FotoBot</h1>
-      <p class="subtitle">Robots as creative partners</p>
-      <p class="byline"><a href="https://scholar.google.com/citations?user=1jx4TqkAAAAJ&amp;hl=en">Chang Chen</a> · 25 October 2026</p>
-      <div class="hero-actions">
-        <a class="button work-button" href="#our-work">Explore our work <span aria-hidden="true">↗</span></a>
-        <a class="button secondary-button" href="https://github.com/FotoBot-HKU">Project website</a>
-        <a class="button secondary-button" href="mailto:changchen@connect.hku.hk">Get in touch</a>
+  <section class="project-hero wrap" aria-labelledby="page-title">
+    <div class="hero-intro">
+      <div class="hero-copy">
+        <p class="eyebrow">Robotic photography &amp; videography</p>
+        <h1 id="page-title">FotoBot</h1>
+        <p class="tagline">Robots as <em>creative partners<svg viewBox="0 0 240 14" preserveAspectRatio="none" aria-hidden="true"><path d="M2 10Q95 -5 232 6Q243 9 232 9Q105 3 4 14Q0 14 2 10Z"/></svg></em></p>
+        <p class="byline"><a href="https://scholar.google.com/citations?user=1jx4TqkAAAAJ&amp;hl=en">Chang Chen</a><span>25 October 2026</span></p>
+        <div class="hero-actions">
+          <a class="action primary" href="#our-work">Explore our work
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18m-7-7 7 7 7-7"/></svg>
+          </a>
+          <a class="action github" href="https://github.com/FotoBot-HKU">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .7a11.6 11.6 0 0 0-3.7 22.6c.6.1.8-.2.8-.6v-2.2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1a2.6 2.6 0 0 1 .7-1.6c-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.4-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1a4.5 4.5 0 0 1 1.2 3.2c0 4.4-2.7 5.4-5.3 5.7.4.3.8 1 .8 2.1v3.3c0 .4.2.7.8.6A11.6 11.6 0 0 0 12 .7Z"/></svg>
+            GitHub
+          </a>
+        </div>
       </div>
-      <dl class="project-details"><div><dt>Team</dt><dd><a href="https://scholar.google.com/citations?user=1jx4TqkAAAAJ&amp;hl=en">Chang Chen</a>, <a href="">Dawei Wang</a>, <a href="">Ruixing Jia</a>, <a href="">Lei Yang</a>, <a href="">Marc Christie</a>, <a href="">Jia Pan</a></dd></div><div><dt>Institutions</dt><dd>The University of Hong Kong, University of Rennes, LimX Dynamics, Shenzhen Loop Area Institute</dd></div></dl>
+      <img class="hero-art" src="static/images/harbour.webp" width="1536" height="1024" fetchpriority="high" alt="">
     </div>
+    <dl class="project-details"><div><dt><svg aria-hidden="true"><use href="#people"></use></svg>Team</dt><dd><span><a href="https://scholar.google.com/citations?user=1jx4TqkAAAAJ&amp;hl=en">Chang Chen</a></span>, <span>Dawei Wang</span>, <span>Ruixing Jia</span>, <span>Lei Yang</span>, <span>Marc Christie</span>, <span>Jia Pan</span></dd></div><div><dt><svg aria-hidden="true"><use href="#university"></use></svg>Institutions</dt><dd>The University of Hong Kong, University of Rennes, LimX Dynamics, Shenzhen Loop Area Institute</dd></div></dl>
   </section>
-  <main class="section article-section" id="main-content">
-    <article class="container content article-body">
+  <main class="wrap" id="main-content">
+    <article class="article-body" data-play="Play">
       <h2 id="what-is-fotobot">What is FotoBot?</h2>
-<p><img src="concept_figure.png" alt="FotoBot concept: robots collaborating with people to bring creative ideas to life"></p>
-<p>Advances in large language models (LLMs) have opened new possibilities for robots to operate in open, real-world environments. As these capabilities develop towards superintelligence (SI), robots could autonomously handle more everyday tasks, giving people more time to travel, create, and share their experiences. Yet <strong>turning personal creative ideas into cultural artefacts</strong>, such as drawings, photographs, and vlogs, can be difficult without the necessary skills. Capturing a compelling photograph or producing a polished vlog can require professional expertise or even an entire production team.</p>
-<p>Could SI make creative expression more accessible by enabling robots to become <em>creative partners</em>? Robots have traditionally focused on utilitarian tasks with clearly defined goals. Creative human-robot collaboration also requires robots to respond to personal intentions, aesthetic preferences, and subjective judgements. This vision motivates the <em>FotoBot</em> series, which explores how robots can become interactive partners in the creative process. Our mission is to <strong>help everyone bring their creative ideas to life, without requiring professional skills.</strong></p>
-<p>Since launching the project in 2024, we have explored several aspects of robotic photography and videography. Our work draws on advanced SI techniques and has spanned three areas. These include an LLM-integrated system prototype (<a href="#fotobot">FotoBot</a>), autonomous portrait photography algorithms and urban service workflows (<a href="#leap">LEAP</a>), and camera following and motion control for <a href="#vlog">vlog recording</a>. Our approach combines aesthetic judgement with safe, adaptive operation in dynamic public spaces. For user interaction, we provide a comprehensive, privacy-preserving service workflow that makes image capture and storage transparent to users. The workflow also uses a GPT model to parse user prompts and interpret their intent. Extensive deployment experiments have demonstrated the feasibility of operating these systems in real urban environments.</p>
+<p>Advances in large language models (LLMs) have opened new possibilities for robots to operate in open, real-world environments. As these capabilities develop towards superintelligence (SI), robots could autonomously handle more everyday tasks, giving people more time to travel, create, and share their experiences.</p>
+<p>Yet <strong>turning personal creative ideas into cultural artefacts</strong>, such as drawings, photographs, and vlogs, can be difficult without the necessary skills. Capturing a compelling photograph or producing a polished vlog can require professional expertise or even an entire production team.</p>
+<p>Could SI make creative expression more accessible by enabling robots to become <em>creative partners</em>? Robots have traditionally focused on utilitarian tasks with clearly defined goals. Creative human-robot collaboration also requires robots to respond to personal intentions, aesthetic preferences, and subjective judgements. This vision motivates the <em>FotoBot</em> series, which explores how robots can become interactive partners in the creative process.</p>
+<blockquote>
+<p>Our mission is to help everyone bring their creative ideas to life, without requiring professional skills.</p>
+</blockquote>
+<p><img src="concept_figure.png" alt="FotoBot concept: robots collaborating with people to bring creative ideas to life" width="1672" height="941" loading="lazy"></p>
+<p>Since launching the project in 2024, we have explored several aspects of robotic photography and videography. Our work draws on advanced SI techniques and has spanned three areas. These include an LLM-integrated system prototype (<a href="#fotobot">FotoBot</a>), autonomous portrait photography algorithms and urban service workflows (<a href="#leap">LEAP</a>), and camera following and motion control for <a href="#vlog">vlog recording</a>.</p>
+<p>Our approach combines aesthetic judgement with safe, adaptive operation in dynamic public spaces. For user interaction, we provide a comprehensive, privacy-preserving service workflow that makes image capture and storage transparent to users. The workflow also uses a GPT model to parse user prompts and interpret their intent. Extensive deployment experiments have demonstrated the feasibility of operating these systems in real urban environments.</p>
 <p>In parallel, we are exploring three <strong>ongoing directions</strong>:</p>
 <ul>
 <li>An agent-harnessed photography system that adapts to free-form user instructions across diverse scenarios.</li>
 <li>Recursive self-improvement (RSI) methods for automatic improvement and adaptation to individual preferences.</li>
-<li>A library of camera motion skills for vlog recording, including dolly-in and dolly-out movements, orbit shots, and lateral tracking.</li>
+<li>A library of <a href="#videography">camera motion skills</a> for vlog recording, including dolly-in and dolly-out movements, orbit shots, and lateral tracking.</li>
 </ul>
 <p>Through these efforts, we envision robots supporting people and collaborating with them to create cultural artifacts. We hope to <strong>make robotic creative assistance an efficient, reliable, and accessible part of everyday life</strong> in the near future.</p>
 <hr>
 <h2 id="our-work">Our work</h2>
 <h3 id="fotobot-llm-integrated-photography-prototype">FotoBot: LLM-integrated photography prototype <a id="fotobot"></a></h3>
 <p>Paper: <a href="https://www.elspub.com/doi/10.55092/rl20260019">FotoBot: an embodied AI photography robot system its design, prototyping and application</a></p>
-<p>Developed by <a href="">Dawei Wang</a>.</p>
-<video src="demos/preview/%E5%A4%A7%E7%BB%B4%E7%89%88demo.webm" controls preload="metadata" playsinline poster="static/images/fotobot.jpg" aria-label="FotoBot photography prototype">
+<p>Developed by Dawei Wang.</p>
+<video src="demos/preview/%E5%A4%A7%E7%BB%B4%E7%89%88demo.webm" controls preload="none" playsinline poster="static/images/prototype.webp" aria-label="FotoBot photography prototype">
   <a href="demos/preview/%E5%A4%A7%E7%BB%B4%E7%89%88demo.webm">FotoBot: LLM-integrated photography prototype</a>
 </video>
-<h3 id="nature-cities-under-review-leap-learning-embodied-aesthetics-for-photography">(<em>Nature Cities under review</em>) LEAP: learning embodied aesthetics for photography <a id="leap"></a></h3>
+<h3 id="nature-cities-under-review-leap-learning-embodied-aesthetics-for-photography"><span class="review"><em>Nature Cities</em> under review</span> LEAP: learning embodied aesthetics for photography <a id="leap"></a></h3>
 <p>Paper: <a href="https://www.researchsquare.com/article/rs-11118236/v1">Autonomous robotic photography as a creative urban service</a></p>
 <p>Developed by <a href="https://scholar.google.com/citations?user=1jx4TqkAAAAJ&amp;hl=en">Chang Chen</a>.</p>
 <p><strong>Contributions:</strong></p>
@@ -82,28 +107,82 @@
 <ol>
 <li>Pipeline and results summary.</li>
 </ol>
-<video src="demos/preview/LEAP%20nature_cities_final.webm" controls preload="metadata" playsinline poster="static/images/leap.jpg" aria-label="LEAP pipeline and results">
+<video src="demos/preview/LEAP%20nature_cities_final.webm" controls preload="none" playsinline poster="static/images/leap.webp" aria-label="LEAP pipeline and results">
   <a href="demos/preview/LEAP%20nature_cities_final.webm">LEAP-1</a>
 </video>
 <ol start="2">
 <li>A one-day deployment in Shenzhen Talent Park.</li>
 </ol>
-<video src="demos/preview/5_one_day_deployment.webm" controls preload="metadata" playsinline poster="static/images/deployment.jpg" aria-label="One day deployment">
+<video src="demos/preview/5_one_day_deployment.webm" controls preload="none" playsinline poster="static/images/deployment.webp" aria-label="One day deployment">
   <a href="demos/preview/5_one_day_deployment.webm">LEAP-2</a>
 </video>
 <h3 id="robotic-vlog-recording">Robotic vlog recording <a id="vlog"></a></h3>
-<p>Developed by <a href="">Ruixing Jia</a>.</p>
-<video src="demos/preview/pixbot-demo-tech--ruixing.webm" controls preload="metadata" playsinline poster="static/images/vlog.jpg" aria-label="Robotic vlog recording">
+<p>Developed by Ruixing Jia.</p>
+<video src="demos/preview/pixbot-demo-tech--ruixing.webm" controls preload="none" playsinline poster="static/images/vlog.jpg" aria-label="Robotic vlog recording">
   <a href="demos/preview/pixbot-demo-tech--ruixing.webm">Robotic vlog recording</a>
 </video>
+<h3 id="robotic-videography-ongoing">Robotic videography <span class="status">(Ongoing)</span> <a id="videography"></a></h3>
+<p>In NVIDIA Isaac Sim, a wheeled robot uses a three-axis gimbal to film a walker. It can find the walker again after a blind turn, follow from behind or circle around for a front view.</p>
+<p>Developed by <a href="https://mingyuli.com/">Mingyu Li</a> &amp; <a href="https://scholar.google.com/citations?user=1jx4TqkAAAAJ&amp;hl=en">Chang Chen</a>.</p>
+<section class="reel" aria-label="Videography">
+  <div class="reel-bar">
+    <div class="reel-info">
+      <strong>6 previews · 4s each</strong>
+      <span>Observer above, onboard below</span>
+    </div>
+    <div class="reel-controls" hidden>
+      <button type="button" class="previous" aria-label="Previous previews">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+      </button>
+      <button type="button" class="toggle" data-play="Play previews" data-pause="Pause previews">
+        <svg class="time-ring" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" pathLength="1"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path class="play" d="M7 4v16l13-8z"/>
+          <path class="pause" d="M6 4h4v16H6zm8 0h4v16h-4z"/>
+        </svg>
+      </button>
+      <button type="button" class="next" aria-label="Next previews">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="reel-track" tabindex="0" role="group" aria-label="6 previews · 4s each">
+<figure>
+  <video controls muted playsinline preload="none" width="640" height="546" poster="demos/videography/corner.webp" src="demos/videography/corner.webm" aria-labelledby="shot-corner"></video>
+  <figcaption id="shot-corner"><strong lang="en"><span>01</span> The blind turn</strong>The robot finds the walker again after a blind turn.</figcaption>
+</figure>
+<figure>
+  <video controls muted playsinline preload="none" width="640" height="546" poster="demos/videography/orbit.webp" src="demos/videography/orbit.webm" aria-labelledby="shot-orbit"></video>
+  <figcaption id="shot-orbit"><strong lang="en"><span>02</span> Half orbit</strong>The walker stops. The camera circles from back to front.</figcaption>
+</figure>
+<figure>
+  <video controls muted playsinline preload="none" width="640" height="546" poster="demos/videography/pass.webp" src="demos/videography/pass.webm" aria-labelledby="shot-pass"></video>
+  <figcaption id="shot-pass"><strong lang="en"><span>03</span> Moving pass</strong>The robot overtakes the walker to film them head-on.</figcaption>
+</figure>
+<figure>
+  <video controls muted playsinline preload="none" width="640" height="546" poster="demos/videography/follow.webp" src="demos/videography/follow.webm" aria-labelledby="shot-follow"></video>
+  <figcaption id="shot-follow"><strong lang="en"><span>04</span> Rear follow</strong>The robot matches the walker’s pace around the corner.</figcaption>
+</figure>
+<figure>
+  <video controls muted playsinline preload="none" width="640" height="546" poster="demos/videography/stop.webp" src="demos/videography/stop.webm" aria-labelledby="shot-stop"></video>
+  <figcaption id="shot-stop"><strong lang="en"><span>05</span> Stop in hiding</strong>The walker stays behind the pillar. The robot moves to frame a full-body shot.</figcaption>
+</figure>
+<figure>
+  <video controls muted playsinline preload="none" width="640" height="546" poster="demos/videography/pace.webp" src="demos/videography/pace.webm" aria-labelledby="shot-pace"></video>
+  <figcaption id="shot-pace"><strong lang="en"><span>06</span> Stop and go</strong>The robot adjusts its speed as the walker stops twice.</figcaption>
+</figure>
+  </div>
+</section>
+
+<p><a href="https://mingyuli.com/robotic-videography/">View full films on the project site</a></p>
 <hr>
 <p>If you are interested in this research direction, please follow our work or contact us by email (<a href="mailto:changchen@connect.hku.hk">changchen@connect.hku.hk</a>) to discuss potential collaborations.</p>
 
     </article>
   </main>
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <a class="footer-brand" href="#top">FotoBot-HKU</a>
+    <div class="wrap footer-inner">
+      <a class="footer-brand" href="#top">FotoBot-HKU <span aria-hidden="true">↑</span></a>
       <p>Page structure adapted from the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template">Academic Project Page Template</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>), using <a href="https://bulma.io/">Bulma</a>.</p>
     </div>
   </footer>

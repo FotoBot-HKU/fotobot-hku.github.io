@@ -1,5 +1,17 @@
 # Third-party notices
 
+## DM Sans
+
+The Latin variable font in `static/fonts/dm-sans-latin.woff2` comes from
+[@fontsource-variable/dm-sans 5.2.6](https://www.npmjs.com/package/@fontsource-variable/dm-sans/v/5.2.6).
+The [SIL Open Font License 1.1](static/fonts/OFL.txt) accompanies the font.
+
+## Robotic Videography previews
+
+The six previews in `demos/videography/` combine the observer and onboard recordings from
+[Robotic Videography](https://mingyuli.com/robotic-videography/) by Mingyu Li and Chang Chen.
+The original project provides the full films, simulation credits and robot model attribution.
+
 ## Academic Project Page Template
 
 The static academic-page structure is adapted from the existing local LEAP-project page, which is based on:

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#214e79">
+  <meta name="theme-color" content="#fcfbf7">
   <meta name="description" content="FotoBot 系列探索通过自主摄影、视频拍摄和个性化创作辅助，让机器人成为人们的创作伙伴。">
   <meta property="og:type" content="website">
   <meta property="og:title" content="FotoBot-HKU | 让机器人成为创作伙伴">
@@ -18,58 +18,83 @@
   <link rel="icon" href="fotobot_logo.png" type="image/png">
   <link rel="stylesheet" href="static/css/bulma.min.css">
   <link rel="stylesheet" href="static/css/site.css">
+  <script src="static/js/site.js" defer></script>
   <title>FotoBot-HKU | 让机器人成为创作伙伴</title>
 </head>
-<body>
+<body id="top">
   <a class="skip-link" href="#main-content">跳转到正文</a>
+  <svg class="symbols" aria-hidden="true">
+    <symbol id="people" viewBox="0 0 24 24">
+      <circle cx="9" cy="7" r="3.5"/><path d="M2 20v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2m0-16a3.5 3.5 0 0 1 0 6.5m2 3a5 5 0 0 1 4 5V20"/>
+    </symbol>
+    <symbol id="university" viewBox="0 0 24 24">
+      <path d="m2 8 10-5 10 5v1H2zm3 4v6m5-6v6m4-6v6m5-6v6M2 21h20"/>
+    </symbol>
+  </svg>
   <header class="site-header">
-    <nav class="site-nav container" aria-label="主导航">
-      <a class="brand" href="#top"><img class="brand-logo" src="fotobot_logo.png" alt="" width="44" height="44">FotoBot-HKU</a>
+    <nav class="site-nav wrap" aria-label="主导航">
+      <a class="brand" href="#top"><span class="logo"><img src="fotobot_logo.png" alt="" width="70" height="70"></span>FotoBot-HKU</a>
       <div class="nav-links">
         <a href="#what-is-fotobot">关于项目</a>
         <a href="#our-work">研究成果</a>
+        <a href="#videography">机器人运镜</a>
         <a href="mailto:changchen@connect.hku.hk">联系我们</a>
-        <a class="language-toggle" href="index.html" lang="en" hreflang="en" aria-label="切换到英文 / Switch to English">English</a>
       </div>
+      <a class="language-toggle" href="index.html" lang="en" hreflang="en" aria-label="切换到英文 / Switch to English">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+        English
+      </a>
     </nav>
   </header>
-  <section class="hero project-hero" id="top" aria-labelledby="page-title">
-    <div class="hero-body container">
-      <p class="eyebrow">机器人摄影与视频拍摄</p>
-      <h1 class="title" id="page-title">FotoBot</h1>
-      <p class="subtitle">让机器人成为创作伙伴</p>
-      <p class="byline"><a href="https://scholar.google.com/citations?user=1jx4TqkAAAAJ&amp;hl=en">Chang Chen</a> · 2026 年 10 月 25 日</p>
-      <div class="hero-actions">
-        <a class="button work-button" href="#our-work">探索研究成果 <span aria-hidden="true">↗</span></a>
-        <a class="button secondary-button" href="https://github.com/FotoBot-HKU">项目网站</a>
-        <a class="button secondary-button" href="mailto:changchen@connect.hku.hk">联系我们</a>
+  <section class="project-hero wrap" aria-labelledby="page-title">
+    <div class="hero-intro">
+      <div class="hero-copy">
+        <p class="eyebrow">机器人摄影与视频拍摄</p>
+        <h1 id="page-title">FotoBot</h1>
+        <p class="tagline">让机器人成为<em>创作伙伴<svg viewBox="0 0 240 14" preserveAspectRatio="none" aria-hidden="true"><path d="M2 10Q95 -5 232 6Q243 9 232 9Q105 3 4 14Q0 14 2 10Z"/></svg></em></p>
+        <p class="byline"><a href="https://scholar.google.com/citations?user=1jx4TqkAAAAJ&amp;hl=en">Chang Chen</a><span>2026 年 10 月 25 日</span></p>
+        <div class="hero-actions">
+          <a class="action primary" href="#our-work">探索研究成果
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18m-7-7 7 7 7-7"/></svg>
+          </a>
+          <a class="action github" href="https://github.com/FotoBot-HKU">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .7a11.6 11.6 0 0 0-3.7 22.6c.6.1.8-.2.8-.6v-2.2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1a2.6 2.6 0 0 1 .7-1.6c-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.4-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1a4.5 4.5 0 0 1 1.2 3.2c0 4.4-2.7 5.4-5.3 5.7.4.3.8 1 .8 2.1v3.3c0 .4.2.7.8.6A11.6 11.6 0 0 0 12 .7Z"/></svg>
+            GitHub
+          </a>
+        </div>
       </div>
-      <dl class="project-details"><div><dt>团队</dt><dd><a href="https://scholar.google.com/citations?user=1jx4TqkAAAAJ&amp;hl=en">Chang Chen</a>、<a href="">Dawei Wang</a>、<a href="">Ruixing Jia</a>、<a href="">Lei Yang</a>、<a href="">Marc Christie</a>、<a href="">Jia Pan</a></dd></div><div><dt>机构</dt><dd>香港大学、雷恩大学、逐际动力、深圳河套学院</dd></div></dl>
+      <img class="hero-art" src="static/images/harbour.webp" width="1536" height="1024" fetchpriority="high" alt="">
     </div>
+    <dl class="project-details"><div><dt><svg aria-hidden="true"><use href="#people"></use></svg>团队</dt><dd><span><a href="https://scholar.google.com/citations?user=1jx4TqkAAAAJ&amp;hl=en">Chang Chen</a></span>、<span>Dawei Wang</span>、<span>Ruixing Jia</span>、<span>Lei Yang</span>、<span>Marc Christie</span>、<span>Jia Pan</span></dd></div><div><dt><svg aria-hidden="true"><use href="#university"></use></svg>机构</dt><dd>香港大学、雷恩大学、逐际动力、深圳河套学院</dd></div></dl>
   </section>
-  <main class="section article-section" id="main-content">
-    <article class="container content article-body">
+  <main class="wrap" id="main-content">
+    <article class="article-body" data-play="播放">
       <h2>什么是 FotoBot？ <a id="what-is-fotobot"></a></h2>
-<p><img src="concept_figure.png" alt="FotoBot 概念图：机器人与人协作，将创意变为现实"></p>
-<p>大语言模型（LLM）的进展，为机器人在开放的真实环境中工作带来了新的可能。随着这些能力向超级智能（SI）发展，机器人有望自主承担更多日常任务，让人们有更多时间旅行、创作和分享生活。然而，如果缺乏相应技能，<strong>将个人创意转化为绘画、照片和视频博客（vlog）等文化作品</strong>并不容易。拍出一张出色的照片，或制作一段精良的 vlog，往往需要专业知识，甚至需要整个制作团队的支持。</p>
-<p>超级智能能否让机器人成为人们的<em>创作伙伴</em>，让更多人轻松表达创意？传统机器人主要面向目标明确的实用任务，而创意性人机协作还要求机器人理解个人意图、审美偏好和主观判断。这一愿景推动了 <em>FotoBot</em> 系列研究，探索机器人如何成为创作过程中的交互式伙伴。我们的使命是：<strong>让每个人都能将创意变为现实，无需具备专业技能。</strong></p>
-<p>自 2024 年启动项目以来，我们围绕机器人摄影与视频拍摄开展了多方面探索。研究借助先进的超级智能技术，涵盖三个方向：集成大语言模型的系统原型（<a href="#fotobot">FotoBot</a>）、自主肖像摄影算法与城市服务流程（<a href="#leap">LEAP</a>），以及面向 <a href="#vlog">vlog 拍摄</a>的相机跟随与运动控制。我们的方法将审美判断与安全、自适应的机器人运行相结合，以适应动态公共空间。在人机交互方面，我们提供了完整且注重隐私保护的服务流程，让用户清楚了解图像的拍摄与存储方式。该流程还使用 GPT 模型解析用户指令、理解用户意图。大量实地部署实验验证了这些系统在真实城市环境中运行的可行性。</p>
+<p>大语言模型（LLM）的进展，为机器人在开放的真实环境中工作带来了新的可能。随着这些能力向超级智能（SI）发展，机器人有望自主承担更多日常任务，让人们有更多时间旅行、创作和分享生活。</p>
+<p>然而，如果缺乏相应技能，<strong>将个人创意转化为绘画、照片和视频博客（vlog）等文化作品</strong>并不容易。拍出一张出色的照片，或制作一段精良的 vlog，往往需要专业知识，甚至需要整个制作团队的支持。</p>
+<p>超级智能能否让机器人成为人们的<em>创作伙伴</em>，让更多人轻松表达创意？传统机器人主要面向目标明确的实用任务，而创意性人机协作还要求机器人理解个人意图、审美偏好和主观判断。这一愿景推动了 <em>FotoBot</em> 系列研究，探索机器人如何成为创作过程中的交互式伙伴。</p>
+<blockquote>
+<p>我们的使命是让每个人都能将创意变为现实，无需具备专业技能。</p>
+</blockquote>
+<p><img src="concept_figure.png" alt="FotoBot 概念图：机器人与人协作，将创意变为现实" width="1672" height="941" loading="lazy"></p>
+<p>自 2024 年启动项目以来，我们围绕机器人摄影与视频拍摄开展了多方面探索。研究借助先进的超级智能技术，涵盖三个方向：集成大语言模型的系统原型（<a href="#fotobot">FotoBot</a>）、自主肖像摄影算法与城市服务流程（<a href="#leap">LEAP</a>），以及面向 <a href="#vlog">vlog 拍摄</a>的相机跟随与运动控制。</p>
+<p>我们的方法将审美判断与安全、自适应的机器人运行相结合，以适应动态公共空间。在人机交互方面，我们提供了完整且注重隐私保护的服务流程，让用户清楚了解图像的拍摄与存储方式。该流程还使用 GPT 模型解析用户指令、理解用户意图。大量实地部署实验验证了这些系统在真实城市环境中运行的可行性。</p>
 <p>与此同时，我们正在推进以下三个<strong>研究方向</strong>：</p>
 <ul>
 <li>基于智能体运行框架的摄影系统，能够在多种场景中响应用户以自然语言自由表达的指令。</li>
 <li>递归自我改进（RSI）方法，实现系统自动改进并适应个人偏好。</li>
-<li>面向 vlog 拍摄的相机运动技能库，涵盖推近、拉远、环绕拍摄和横向跟拍等运镜方式。</li>
+<li>面向 vlog 拍摄的<a href="#videography">相机运动技能库</a>，涵盖推近、拉远、环绕拍摄和横向跟拍等运镜方式。</li>
 </ul>
 <p>通过这些探索，我们希望机器人能够为人们提供支持，与人协作创作文化作品。我们期待在不久的将来，<strong>让机器人创作辅助高效、可靠地融入日常生活，并让每个人都能便捷使用。</strong></p>
 <hr>
 <h2>研究成果 <a id="our-work"></a></h2>
 <h3>FotoBot：集成大语言模型的摄影机器人原型 <a id="fotobot"></a></h3>
 <p>论文：<a href="https://www.elspub.com/doi/10.55092/rl20260019">FotoBot：具身智能摄影机器人系统的设计、原型开发与应用</a></p>
-<p>开发者：<a href="">Dawei Wang</a>。</p>
-<video src="demos/preview/%E5%A4%A7%E7%BB%B4%E7%89%88demo.webm" controls preload="metadata" playsinline poster="static/images/fotobot.jpg" aria-label="FotoBot 摄影机器人原型">
+<p>开发者：Dawei Wang。</p>
+<video src="demos/preview/%E5%A4%A7%E7%BB%B4%E7%89%88demo.webm" controls preload="none" playsinline poster="static/images/prototype.webp" aria-label="FotoBot 摄影机器人原型">
   <a href="demos/preview/%E5%A4%A7%E7%BB%B4%E7%89%88demo.webm">FotoBot：集成大语言模型的摄影机器人原型</a>
 </video>
-<h3>（<em>Nature Cities 审稿中</em>）LEAP：面向摄影的具身审美学习 <a id="leap"></a></h3>
+<h3><span class="review"><em>Nature Cities</em> 审稿中</span> LEAP：面向摄影的具身审美学习 <a id="leap"></a></h3>
 <p>论文：<a href="https://www.researchsquare.com/article/rs-11118236/v1">作为创意城市服务的自主机器人摄影</a></p>
 <p>开发者：<a href="https://scholar.google.com/citations?user=1jx4TqkAAAAJ&amp;hl=en">Chang Chen</a>。</p>
 <p><strong>主要贡献：</strong></p>
@@ -82,28 +107,82 @@
 <ol>
 <li>系统流程与成果概览。</li>
 </ol>
-<video src="demos/preview/LEAP%20nature_cities_final.webm" controls preload="metadata" playsinline poster="static/images/leap.jpg" aria-label="LEAP 系统流程与成果概览">
+<video src="demos/preview/LEAP%20nature_cities_final.webm" controls preload="none" playsinline poster="static/images/leap.webp" aria-label="LEAP 系统流程与成果概览">
   <a href="demos/preview/LEAP%20nature_cities_final.webm">LEAP：系统流程与成果概览</a>
 </video>
 <ol start="2">
 <li>在深圳人才公园开展的一日实地部署。</li>
 </ol>
-<video src="demos/preview/5_one_day_deployment.webm" controls preload="metadata" playsinline poster="static/images/deployment.jpg" aria-label="深圳人才公园一日实地部署">
+<video src="demos/preview/5_one_day_deployment.webm" controls preload="none" playsinline poster="static/images/deployment.webp" aria-label="深圳人才公园一日实地部署">
   <a href="demos/preview/5_one_day_deployment.webm">LEAP：一日实地部署</a>
 </video>
 <h3>机器人 vlog 拍摄 <a id="vlog"></a></h3>
-<p>开发者：<a href="">Ruixing Jia</a>。</p>
-<video src="demos/preview/pixbot-demo-tech--ruixing.webm" controls preload="metadata" playsinline poster="static/images/vlog.jpg" aria-label="机器人 vlog 拍摄">
+<p>开发者：Ruixing Jia。</p>
+<video src="demos/preview/pixbot-demo-tech--ruixing.webm" controls preload="none" playsinline poster="static/images/vlog.jpg" aria-label="机器人 vlog 拍摄">
   <a href="demos/preview/pixbot-demo-tech--ruixing.webm">机器人 vlog 拍摄</a>
 </video>
+<h3>机器人运镜<span class="status">（进行中）</span> <a id="videography"></a></h3>
+<p>在 NVIDIA Isaac Sim 仿真环境中，轮式机器人用三轴云台跟拍行人。转弯时，即使行人被立柱挡住，机器人也能重新找到拍摄对象，继续从后方跟拍或绕到正面拍摄。</p>
+<p>开发者为 <a href="https://mingyuli.com/">Mingyu Li</a> 和 <a href="https://scholar.google.com/citations?user=1jx4TqkAAAAJ&amp;hl=en">Chang Chen</a>。</p>
+<section class="reel" aria-label="机器人运镜">
+  <div class="reel-bar">
+    <div class="reel-info">
+      <strong>6 段预览 · 每段 4 秒</strong>
+      <span>上方为旁观视角，下方为机载视角</span>
+    </div>
+    <div class="reel-controls" hidden>
+      <button type="button" class="previous" aria-label="上一组预览">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+      </button>
+      <button type="button" class="toggle" data-play="播放预览" data-pause="暂停预览">
+        <svg class="time-ring" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" pathLength="1"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path class="play" d="M7 4v16l13-8z"/>
+          <path class="pause" d="M6 4h4v16H6zm8 0h4v16h-4z"/>
+        </svg>
+      </button>
+      <button type="button" class="next" aria-label="下一组预览">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="reel-track" tabindex="0" role="group" aria-label="6 段预览 · 每段 4 秒">
+<figure>
+  <video controls muted playsinline preload="none" width="640" height="546" poster="demos/videography/corner.webp" src="demos/videography/corner.webm" aria-labelledby="shot-corner"></video>
+  <figcaption id="shot-corner"><strong lang="en"><span>01</span> The blind turn</strong>转弯时行人被立柱挡住，机器人向前移动，重新找到行人。</figcaption>
+</figure>
+<figure>
+  <video controls muted playsinline preload="none" width="640" height="546" poster="demos/videography/orbit.webp" src="demos/videography/orbit.webm" aria-labelledby="shot-orbit"></video>
+  <figcaption id="shot-orbit"><strong lang="en"><span>02</span> Half orbit</strong>行人停下后，机器人从背后绕行半圈，转到正面拍摄。</figcaption>
+</figure>
+<figure>
+  <video controls muted playsinline preload="none" width="640" height="546" poster="demos/videography/pass.webp" src="demos/videography/pass.webm" aria-labelledby="shot-pass"></video>
+  <figcaption id="shot-pass"><strong lang="en"><span>03</span> Moving pass</strong>机器人从侧面超过行人，转动镜头拍摄正面。</figcaption>
+</figure>
+<figure>
+  <video controls muted playsinline preload="none" width="640" height="546" poster="demos/videography/follow.webp" src="demos/videography/follow.webm" aria-labelledby="shot-follow"></video>
+  <figcaption id="shot-follow"><strong lang="en"><span>04</span> Rear follow</strong>机器人跟随行人转弯，从后方保持同速跟拍。</figcaption>
+</figure>
+<figure>
+  <video controls muted playsinline preload="none" width="640" height="546" poster="demos/videography/stop.webp" src="demos/videography/stop.webm" aria-labelledby="shot-stop"></video>
+  <figcaption id="shot-stop"><strong lang="en"><span>05</span> Stop in hiding</strong>行人停在立柱后方，机器人移动到能拍下全身的位置。</figcaption>
+</figure>
+<figure>
+  <video controls muted playsinline preload="none" width="640" height="546" poster="demos/videography/pace.webp" src="demos/videography/pace.webm" aria-labelledby="shot-pace"></video>
+  <figcaption id="shot-pace"><strong lang="en"><span>06</span> Stop and go</strong>行人两次走走停停，机器人随之调整跟拍速度。</figcaption>
+</figure>
+  </div>
+</section>
+
+<p><a href="https://mingyuli.com/robotic-videography/">前往项目网站观看完整视频</a></p>
 <hr>
 <p>如果你对这一研究方向感兴趣，欢迎关注我们的工作，或通过电子邮件（<a href="mailto:changchen@connect.hku.hk">changchen@connect.hku.hk</a>）联系我们，探讨潜在的合作机会。</p>
 
     </article>
   </main>
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <a class="footer-brand" href="#top">FotoBot-HKU</a>
+    <div class="wrap footer-inner">
+      <a class="footer-brand" href="#top">FotoBot-HKU <span aria-hidden="true">↑</span></a>
       <p>页面结构改编自 <a href="https://github.com/eliahuhorwitz/Academic-project-page-template">Academic Project Page Template</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>)，使用 <a href="https://bulma.io/">Bulma</a>。</p>
     </div>
   </footer>

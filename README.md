@@ -16,9 +16,13 @@ fotobot-hku.github.io/
 ├── requirements.txt           # 仅用于本地生成网页
 ├── scripts/build.py           # Markdown → HTML；同时检查资源和章节链接
 ├── templates/page.html        # 页面外壳、导航和站点元信息
+├── templates/reel.html        # 机器人运镜预览和播放控件
 ├── static/css/                # 旧项目的 Bulma 样式及本站样式
-├── static/images/             # 视频封面和图标
-├── demos/preview/             # 四个 WebM 视频
+├── static/fonts/              # 本地 DM Sans 字体及其许可证
+├── static/images/             # 插画、视频封面和图标
+├── static/js/site.js          # 播放按钮和横向视频预览
+├── demos/preview/             # 四个原有 WebM 视频
+├── demos/videography/         # 六组双视角短片和封面
 └── THIRD_PARTY_NOTICES.md      # 第三方模板和样式署名
 ```
 
@@ -91,13 +95,21 @@ python -m http.server 8000
 
 ## 视频
 
-- 四个视频是 VP8 + Opus 的 WebM 副本，保留声音；相比原始 MP4，分辨率和码率较低。
+- `demos/preview/` 下的四个视频是 VP8 + Opus 的 WebM 副本，保留声音。相比原始 MP4，分辨率和码率较低。
 - 当前单个文件均低于 GitHub 普通仓库的 100 MiB 限制。最大的约 67 MiB，超过网页上传的 25 MiB 限制，因此请用 Git 推送。
 - 原始 MP4 不包含在发布目录内，也被 `.gitignore` 排除。构建时会把视频内部的原始 MP4 备用链接改为对应 WebM；播放器下方不额外显示文件链接。
-- 视频使用 `preload="metadata"`，不会自动播放；封面图片来自各自视频。
+- 这四个视频使用 `preload="none"`，点击封面后播放。封面图片来自各自视频。
 - 添加新视频时，将文件放入 `demos/preview/` 并更新 `blog.md`。如需封面，可放入 `static/images/` 并在 `scripts/build.py` 的 `POSTERS` 中登记。
 
 参考：[GitHub 文件大小限制](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github)。
+
+### Robotic videography
+
+中英文正文的 `<!-- videography-reel -->` 标记由 `scripts/build.py` 替换为六段预览。片名、顺序和双语简述见 `FILMS`，播放控件见 `templates/reel.html`。完整影片和视角切换保留在[独立项目网站](https://mingyuli.com/robotic-videography/)。
+
+`demos/videography/` 中的每个 WebM 都把对应的 `*-outside.mp4` 和 `*-camera.mp4` 上下同步排列，并把完整过程加速到 4 秒。文件采用 VP9、640 × 546、24 fps、无音轨，同名 WebP 为封面。构建和发布不依赖相邻仓库或 FFmpeg。
+
+进入预览区域后，宽屏每组播放三段，平板每组两段，手机每组一段。可暂停、滑动或用方向键切换。开启减少动态效果时需要手动开始播放。禁用 JavaScript 时仍可使用视频原生控件。
 
 ## 第三方资源
 

@@ -15,10 +15,10 @@ from markdown_it import MarkdownIt
 
 ROOT = Path(__file__).resolve().parents[1]
 POSTERS = {
-    "大维版demo.webm": ("fotobot.jpg", "FotoBot photography prototype"),
+    "大维版demo.webm": ("prototype.webp", "FotoBot photography prototype"),
     "pixbot-demo-tech--ruixing.webm": ("vlog.jpg", "Robotic vlog recording"),
-    "LEAP nature_cities_final.webm": ("leap.jpg", "LEAP pipeline and results"),
-    "5_one_day_deployment.webm": ("deployment.jpg", "One day deployment"),
+    "LEAP nature_cities_final.webm": ("leap.webp", "LEAP pipeline and results"),
+    "5_one_day_deployment.webm": ("deployment.webp", "One day deployment"),
 }
 CHINESE_VIDEO_LABELS = {
     "大维版demo.webm": "FotoBot 摄影机器人原型",
@@ -26,10 +26,19 @@ CHINESE_VIDEO_LABELS = {
     "LEAP nature_cities_final.webm": "LEAP 系统流程与成果概览",
     "5_one_day_deployment.webm": "深圳人才公园一日实地部署",
 }
+REEL_MARKER = "<!-- videography-reel -->"
+FILMS = [
+    ("corner", "The blind turn", "The robot finds the walker again after a blind turn.", "转弯时行人被立柱挡住，机器人向前移动，重新找到行人。"),
+    ("orbit", "Half orbit", "The walker stops. The camera circles from back to front.", "行人停下后，机器人从背后绕行半圈，转到正面拍摄。"),
+    ("pass", "Moving pass", "The robot overtakes the walker to film them head-on.", "机器人从侧面超过行人，转动镜头拍摄正面。"),
+    ("follow", "Rear follow", "The robot matches the walker’s pace around the corner.", "机器人跟随行人转弯，从后方保持同速跟拍。"),
+    ("stop", "Stop in hiding", "The walker stays behind the pillar. The robot moves to frame a full-body shot.", "行人停在立柱后方，机器人移动到能拍下全身的位置。"),
+    ("pace", "Stop and go", "The robot adjusts its speed as the walker stops twice.", "行人两次走走停停，机器人随之调整跟拍速度。"),
+]
 PAGE_TEXT = {
     "en": {
         "page_title": "FotoBot-HKU | Robots as creative partners",
-        "description": "The FotoBot series explores robots as creative partners through autonomous photography, videography, and personalised creative assistance.",
+        "description": "FotoBot is a research project at the University of Hong Kong (HKU) exploring autonomous robotic photography, videography, embodied aesthetics, and human-robot creative collaboration.",
         "social_description": "Robotic photography and videography guided by personal intentions and aesthetic preferences.",
         "canonical": "https://fotobot-hku.github.io/",
         "og_locale": "en_US",
@@ -39,10 +48,17 @@ PAGE_TEXT = {
         "work_label": "Our work",
         "contact_label": "Contact",
         "eyebrow": "Robotic photography & videography",
-        "subtitle": "Robots as creative partners",
+        "subtitle": "Robots as ",
+        "subtitle_emphasis": "creative partners",
         "explore_label": "Explore our work",
-        "project_website_label": "Project website",
-        "contact_button_label": "Get in touch",
+        "film_label": "Videography",
+        "play_label": "Play",
+        "reel_label": "6 previews · 4s each",
+        "views_label": "Observer above, onboard below",
+        "previous_label": "Previous previews",
+        "next_label": "Next previews",
+        "pause_label": "Pause previews",
+        "resume_label": "Play previews",
         "team_label": "Team",
         "institutions_label": "Institutions",
         "language_href": "zh.html",
@@ -65,10 +81,17 @@ PAGE_TEXT = {
         "work_label": "研究成果",
         "contact_label": "联系我们",
         "eyebrow": "机器人摄影与视频拍摄",
-        "subtitle": "让机器人成为创作伙伴",
+        "subtitle": "让机器人成为",
+        "subtitle_emphasis": "创作伙伴",
         "explore_label": "探索研究成果",
-        "project_website_label": "项目网站",
-        "contact_button_label": "联系我们",
+        "film_label": "机器人运镜",
+        "play_label": "播放",
+        "reel_label": "6 段预览 · 每段 4 秒",
+        "views_label": "上方为旁观视角，下方为机载视角",
+        "previous_label": "上一组预览",
+        "next_label": "下一组预览",
+        "pause_label": "暂停预览",
+        "resume_label": "播放预览",
         "team_label": "团队",
         "institutions_label": "机构",
         "language_href": "index.html",
@@ -93,12 +116,15 @@ class MediaRenderer(HTMLParser):
 
     def handle_starttag(self, tag: str, attributes: list) -> None:
         attrs = dict(attributes)
+        if tag == "img" and attrs.get("src") == "concept_figure.png":
+            # Reserve the illustration's space before jumps to the project demos.
+            attrs.update(width="1672", height="941", loading="lazy")
         if tag == "video":
             self.video_source = quote(unquote(attrs["src"]), safe="/:")
             attrs["src"] = self.video_source
             attrs["controls"] = None
             attrs["playsinline"] = None
-            attrs["preload"] = "metadata"
+            attrs["preload"] = "none"
             attrs.pop("width", None)
             filename = Path(unquote(self.video_source)).name
             if filename in POSTERS:
@@ -177,6 +203,23 @@ class LinkValidator(HTMLParser):
                 raise ValueError(f"Resource exceeds GitHub's 100 MiB limit: {value}")
 
 
+def render_reel(language: str) -> str:
+    films = []
+    for number, (name, title, en, zh) in enumerate(FILMS, start=1):
+        path = f"demos/videography/{name}"
+        caption = zh if language == "zh-CN" else en
+        films.append(
+            f'<figure>\n'
+            f'  <video controls muted playsinline preload="none" width="640" height="546" '
+            f'poster="{path}.webp" src="{path}.webm" aria-labelledby="shot-{name}"></video>\n'
+            f'  <figcaption id="shot-{name}"><strong lang="en"><span>{number:02}</span> '
+            f'{escape(title)}</strong>{escape(caption)}</figcaption>\n'
+            f'</figure>'
+        )
+    template = Template((ROOT / "templates" / "reel.html").read_text(encoding="utf-8"))
+    return template.substitute(PAGE_TEXT[language], films="\n".join(films))
+
+
 def render_page(source: Path, language: str) -> str:
     original = source.read_text(encoding="utf-8-sig")
     text = PAGE_TEXT[language]
@@ -221,24 +264,31 @@ def render_page(source: Path, language: str) -> str:
     media = MediaRenderer(language)
     media.feed(markdown.renderer.render(tokens, markdown.options, {}))
     media.close()
-    details = "".join(
-        f'<div><dt>{label}</dt><dd>{markdown.renderInline(metadata[key]) if key == "team" else escape(metadata[key])}</dd></div>'
-        for key, label in (
-            ("team", text["team_label"]), ("institute", text["institutions_label"])
+    details = []
+    for key, label, icon in (
+        ("team", text["team_label"], "people"),
+        ("institute", text["institutions_label"], "university"),
+    ):
+        if not metadata.get(key):
+            continue
+        if key == "team":
+            # Keep given and family names together on narrow screens.
+            names = re.split(r",\s*|、", metadata[key])
+            separator = "、" if language == "zh-CN" else ", "
+            value = separator.join(f"<span>{markdown.renderInline(name)}</span>" for name in names)
+        else:
+            value = escape(metadata[key])
+        details.append(
+            f'<div><dt><svg aria-hidden="true"><use href="#{icon}"></use></svg>{label}</dt>'
+            f'<dd>{value}</dd></div>'
         )
-        if metadata.get(key)
-    )
-    byline = " · ".join(
-        markdown.renderInline(metadata[key]) if key == "author" else escape(metadata[key])
+    byline = "".join(
+        markdown.renderInline(metadata[key]) if key == "author" else f'<span>{escape(metadata[key])}</span>'
         for key in ("author", "date") if metadata.get(key)
     )
     contact_link = (
         f'<a href="mailto:{escape(email, quote=True)}">{text["contact_label"]}</a>'
         if email else ""
-    )
-    contact_button = (
-        f'<a class="button secondary-button" href="mailto:{escape(email, quote=True)}">'
-        f'{text["contact_button_label"]}</a>' if email else ""
     )
     footer_credit = (
         f'{text["footer_prefix"]} '
@@ -252,17 +302,17 @@ def render_page(source: Path, language: str) -> str:
     page = template.substitute(
         **{key: escape(value, quote=True) for key, value in text.items()},
         lang=language,
-        content="".join(media.parts),
+        content="".join(media.parts).replace(REEL_MARKER, render_reel(language)),
         byline=byline,
-        details=details,
+        details="".join(details),
         contact_link=contact_link,
-        contact_button=contact_button,
         footer_credit=footer_credit,
     )
     validator = LinkValidator(("index.html", "zh.html"))
     validator.feed(page)
     validator.validate()
     expected_videos = len(re.findall(r"<video\b", original, flags=re.IGNORECASE))
+    expected_videos += original.count(REEL_MARKER) * len(FILMS)
     if validator.video_count != expected_videos:
         raise ValueError(f"The generated video count does not match {source.name}")
     return page

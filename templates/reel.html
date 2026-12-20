@@ -1,0 +1,26 @@
+<section class="reel" aria-label="$film_label">
+  <div class="reel-bar">
+    <div class="reel-info">
+      <strong>$reel_label</strong>
+      <span>$views_label</span>
+    </div>
+    <div class="reel-controls" hidden>
+      <button type="button" class="previous" aria-label="$previous_label">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+      </button>
+      <button type="button" class="toggle" data-play="$resume_label" data-pause="$pause_label">
+        <svg class="time-ring" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" pathLength="1"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path class="play" d="M7 4v16l13-8z"/>
+          <path class="pause" d="M6 4h4v16H6zm8 0h4v16h-4z"/>
+        </svg>
+      </button>
+      <button type="button" class="next" aria-label="$next_label">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="reel-track" tabindex="0" role="group" aria-label="$reel_label">
+$films
+  </div>
+</section>
